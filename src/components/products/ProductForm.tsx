@@ -1,9 +1,11 @@
+
 import { useState } from 'react'
 import { ImagePlus, Camera, X } from 'lucide-react'
 import type { Product } from '../../types'
 
 interface ProductFormProps {
   storeId: string
+  categories: string[]
   initialProduct?: Product
   onSave: (product: Product) => void
   onCancel: () => void
@@ -11,6 +13,7 @@ interface ProductFormProps {
 
 function ProductForm({
   storeId,
+  categories,
   initialProduct,
   onSave,
   onCancel,
@@ -20,7 +23,7 @@ function ProductForm({
     initialProduct?.description ?? '',
   )
   const [category, setCategory] = useState(
-    initialProduct?.category ?? 'Shoes',
+    initialProduct?.category ?? categories[0] ?? '',
   )
   const [sellingPrice, setSellingPrice] = useState(
     initialProduct?.sellingPrice?.toString() ?? '',
@@ -57,9 +60,14 @@ function ProductForm({
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
+    if (categories.length === 0) {
+      alert('Please add a category to this store before adding a product.')
+      return
+    }
+
     const product: Product = {
-        id: initialProduct?.id ?? crypto.randomUUID(),
-        storeId,
+      id: initialProduct?.id ?? crypto.randomUUID(),
+      storeId,
       name: name.trim(),
       description: description.trim(),
       category,
@@ -162,13 +170,20 @@ function ProductForm({
             value={category}
             onChange={(event) => setCategory(event.target.value)}
             required
+            disabled={categories.length === 0}
           >
-            <option value="Shoes">Shoes</option>
-            <option value="Bags">Bags</option>
-            <option value="Jewellery">Jewellery</option>
-            <option value="Wooden Items">Wooden Items</option>
-            <option value="Other">Other</option>
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
           </select>
+
+          {categories.length === 0 && (
+            <span className="form-hint">
+              Add categories in your store settings first.
+            </span>
+          )}
         </label>
 
         <div className="product-form-price-fields">
@@ -217,7 +232,7 @@ function ProductForm({
           Cancel
         </button>
 
-        <button type="submit">
+        <button type="submit" disabled={categories.length === 0}>
           {initialProduct ? 'Save changes' : 'Add product'}
         </button>
       </div>
