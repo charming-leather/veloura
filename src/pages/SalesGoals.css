@@ -1,0 +1,723 @@
+
+/* Sales goals page */
+.sales-goals-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 35px;
+}
+
+/* Page header */
+.sales-goals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sales-goals-eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.sales-goals-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 750;
+}
+
+.sales-goals-header > div:first-child > p:last-child {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.sales-goals-header-icon,
+.sales-goals-summary-icon,
+.sales-goals-card-icon,
+.sales-goals-empty-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--primary-light);
+  background: rgba(195, 42, 121, 0.13);
+  border: 1px solid rgba(237, 120, 181, 0.2);
+  border-radius: 15px;
+}
+
+.sales-goals-header-icon {
+  width: 54px;
+  height: 54px;
+  box-shadow: 0 0 22px rgba(195, 42, 121, 0.12);
+}
+
+/* Summary cards */
+.sales-goals-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sales-goals-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 19px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.sales-goals-summary-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.sales-goals-summary-card > span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.sales-goals-summary-card > strong {
+  color: var(--text-primary);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  overflow-wrap: anywhere;
+}
+
+/* Toolbar */
+.sales-goals-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.sales-goals-toolbar h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.sales-goals-toolbar p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.sales-goals-create-button,
+.sales-goals-add-button,
+.sales-goals-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 17px;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--burgundy));
+  border: 1px solid rgba(237, 120, 181, 0.2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sales-goals-create-button:hover,
+.sales-goals-add-button:hover,
+.sales-goals-save-button:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 18px rgba(195, 42, 121, 0.25);
+}
+
+.sales-goals-create-button:active,
+.sales-goals-add-button:active,
+.sales-goals-save-button:active {
+  transform: scale(0.98);
+}
+
+/* Goal filters */
+.sales-goals-filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.sales-goals-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 0 15px;
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sales-goals-filters button:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-light);
+}
+
+.sales-goals-filters button.active {
+  color: var(--text-primary);
+  background: rgba(195, 42, 121, 0.15);
+  border-color: var(--primary);
+}
+
+.sales-goals-filters button[style*="--store-color"].active {
+  background: color-mix(in srgb, var(--store-color) 17%, var(--surface));
+  border-color: var(--store-color);
+}
+
+.sales-goals-filter-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  background: var(--store-color, var(--primary-light));
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--store-color, var(--primary-light));
+}
+
+/* Goal collection */
+.sales-goals-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+
+/* Goal card */
+.sales-goals-card {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  min-width: 0;
+  padding: 21px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--goal-color) 15%, transparent),
+      transparent 45%
+    ),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--goal-color) 35%, var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transition: var(--transition);
+}
+
+.sales-goals-card:hover {
+  border-color: color-mix(in srgb, var(--goal-color) 65%, var(--border));
+}
+
+.sales-goals-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sales-goals-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sales-goals-card-title > div:last-child {
+  min-width: 0;
+}
+
+.sales-goals-card-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--goal-color);
+  background: color-mix(in srgb, var(--goal-color) 16%, transparent);
+  border-color: color-mix(in srgb, var(--goal-color) 25%, transparent);
+}
+
+.sales-goals-card-title h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.sales-goals-category-label {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--goal-color);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.sales-goals-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.sales-goals-card-actions button,
+.sales-goals-modal-header > button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sales-goals-card-actions button:hover {
+  color: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.sales-goals-card-actions button:last-child:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Goal amounts */
+.sales-goals-amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sales-goals-amounts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sales-goals-amounts span {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.sales-goals-amounts strong {
+  color: var(--text-primary);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+
+.sales-goals-target-amount strong {
+  color: var(--goal-color);
+}
+
+/* Progress */
+.sales-goals-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: -11px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.sales-goals-progress-heading strong {
+  color: var(--goal-color);
+  font-size: 0.94rem;
+}
+
+.sales-goals-progress-track {
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+}
+
+.sales-goals-progress-fill {
+  height: 100%;
+  background: var(--goal-color, var(--primary));
+  border-radius: inherit;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--goal-color, var(--primary)) 60%, transparent);
+  transition: width 350ms ease;
+}
+
+.sales-goals-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -11px;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.sales-goals-progress-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sales-goals-completed {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Goal card actions */
+.sales-goals-card-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sales-goals-add-button {
+  min-width: 0;
+  min-height: 44px;
+}
+
+.sales-goals-history-button,
+.sales-goals-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 13px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 650;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sales-goals-history-button:hover,
+.sales-goals-cancel-button:hover {
+  color: var(--text-primary);
+  border-color: var(--primary-light);
+}
+
+/* Contribution history */
+.sales-goals-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sales-goals-history h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.sales-goals-history > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.sales-goals-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.sales-goals-history-row span {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.sales-goals-history-row strong {
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+/* Empty state */
+.sales-goals-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 22px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.sales-goals-empty-icon {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 5px;
+}
+
+.sales-goals-empty h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.sales-goals-empty p {
+  max-width: 390px;
+  margin: 0 0 7px;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* Modal */
+.sales-goals-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.sales-goals-modal {
+  width: 100%;
+  max-width: 450px;
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+.sales-goals-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.sales-goals-modal-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.sales-goals-modal-header > button {
+  flex-shrink: 0;
+}
+
+.sales-goals-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.sales-goals-modal form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.sales-goals-modal input,
+.sales-goals-modal select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 13px;
+  color: var(--text-primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  color-scheme: dark;
+  transition: var(--transition);
+}
+
+.sales-goals-modal input:focus,
+.sales-goals-modal select:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(195, 42, 121, 0.13);
+}
+
+.sales-goals-modal input::placeholder {
+  color: #746875;
+}
+
+.sales-goals-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 7px;
+}
+
+.sales-goals-modal-actions button {
+  min-height: 47px;
+}
+
+.sales-goals-save-button {
+  width: 100%;
+}
+
+.sales-goals-cancel-button {
+  width: 100%;
+}
+
+/* Focus states */
+.sales-goals-page button:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .sales-goals-page {
+    gap: 21px;
+  }
+
+  .sales-goals-header {
+    align-items: flex-start;
+  }
+
+  .sales-goals-header-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .sales-goals-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sales-goals-summary-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 3px;
+    padding: 13px 15px;
+  }
+
+  .sales-goals-summary-icon {
+    grid-row: span 2;
+  }
+
+  .sales-goals-summary-card > strong {
+    font-size: 1.05rem;
+  }
+
+  .sales-goals-toolbar {
+    align-items: flex-start;
+  }
+
+  .sales-goals-create-button {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .sales-goals-create-button span {
+    display: inline;
+  }
+
+  .sales-goals-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+  }
+
+  .sales-goals-filters button {
+    flex-shrink: 0;
+  }
+
+  .sales-goals-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-goals-card {
+    padding: 18px;
+  }
+
+  .sales-goals-amounts strong {
+    font-size: 1.05rem;
+  }
+
+  .sales-goals-modal {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sales-goals-card-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-goals-history-button {
+    width: 100%;
+  }
+
+  .sales-goals-card-actions button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sales-goals-page *,
+  .sales-goals-page *::before,
+  .sales-goals-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Contribution history details */
+.sales-goals-history-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sales-goals-history-row small {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}

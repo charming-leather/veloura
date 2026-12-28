@@ -3,22 +3,24 @@ import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard,
   Package,
-  ReceiptText,
   Target,
   NotebookPen,
+  Calculator,
   CalendarDays,
   ChartNoAxesCombined,
+  Settings,
   Sparkles,
 } from 'lucide-react'
 
 const navigation = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
   { label: 'Products', path: '/products', icon: Package },
-  { label: 'Sales', path: '/sales', icon: ReceiptText },
   { label: 'Sales Goals', path: '/goals', icon: Target },
   { label: 'Notebook', path: '/notebook', icon: NotebookPen },
+  { label: 'Calculator', path: '/calculator', icon: Calculator },
   { label: 'Daily Sales Logger', path: '/daily-logger', icon: CalendarDays },
   { label: 'Reports', path: '/reports', icon: ChartNoAxesCombined },
+  { label: 'Settings', path: '/settings', icon: Settings },
 ]
 
 function Sidebar() {
