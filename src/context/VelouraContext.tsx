@@ -10,6 +10,7 @@ import {
 import type {
   DailyLogbook,
   DailySale,
+  NotebookNote,
   Product,
   Store,
 } from '../types'
@@ -18,6 +19,7 @@ interface VelouraData {
   stores: Store[]
   products: Product[]
   dailyLogbooks: DailyLogbook[]
+  notebookNotes: NotebookNote[]
 }
 
 interface VelouraContextType extends VelouraData {
@@ -31,6 +33,10 @@ interface VelouraContextType extends VelouraData {
   deleteDailySale: (logbookId: string, saleId: string) => void
   closeDailyLogbook: (logbookId: string, lock: boolean) => void
   reopenDailyLogbook: (logbookId: string) => void
+  addNotebookNote: (note: NotebookNote) => void
+  updateNotebookNote: (note: NotebookNote) => void
+  deleteNotebookNote: (noteId: string) => void
+  toggleNotebookNotePin: (noteId: string) => void
 }
 
 const sampleStores: Store[] = [
@@ -110,6 +116,9 @@ const VelouraContext = createContext<VelouraContextType | undefined>(
   undefined,
 )
 
+/**
+ * Loads saved Veloura data and supplies defaults for new features.
+ */
 function loadInitialData(): VelouraData {
   try {
     const savedData = localStorage.getItem(STORAGE_KEY)
@@ -124,6 +133,7 @@ function loadInitialData(): VelouraData {
         })),
         products: parsedData.products ?? sampleProducts,
         dailyLogbooks: parsedData.dailyLogbooks ?? [],
+        notebookNotes: parsedData.notebookNotes ?? [],
       }
     }
   } catch {
@@ -134,6 +144,7 @@ function loadInitialData(): VelouraData {
     stores: sampleStores,
     products: sampleProducts,
     dailyLogbooks: [],
+    notebookNotes: [],
   }
 }
 
@@ -297,12 +308,61 @@ export function VelouraProvider({ children }: VelouraProviderProps) {
     }))
   }
 
+  /**
+   * Adds a new notebook note.
+   */
+  function addNotebookNote(note: NotebookNote) {
+    setData((current) => ({
+      ...current,
+      notebookNotes: [note, ...current.notebookNotes],
+    }))
+  }
+
+  /**
+   * Updates an existing notebook note.
+   */
+  function updateNotebookNote(note: NotebookNote) {
+    setData((current) => ({
+      ...current,
+      notebookNotes: current.notebookNotes.map((item) =>
+        item.id === note.id ? note : item,
+      ),
+    }))
+  }
+
+  /**
+   * Deletes a notebook note.
+   */
+  function deleteNotebookNote(noteId: string) {
+    setData((current) => ({
+      ...current,
+      notebookNotes: current.notebookNotes.filter(
+        (note) => note.id !== noteId,
+      ),
+    }))
+  }
+
+  /**
+   * Toggles the pinned status of a notebook note.
+   */
+  function toggleNotebookNotePin(noteId: string) {
+    setData((current) => ({
+      ...current,
+      notebookNotes: current.notebookNotes.map((note) =>
+        note.id === noteId
+          ? { ...note, isPinned: !note.isPinned, updatedAt: new Date().toISOString() }
+          : note,
+      ),
+    }))
+  }
+
   return (
     <VelouraContext.Provider
       value={{
         stores: data.stores,
         products: data.products,
         dailyLogbooks: data.dailyLogbooks,
+        notebookNotes: data.notebookNotes,
         addStore,
         updateStore,
         saveProduct,
@@ -313,6 +373,10 @@ export function VelouraProvider({ children }: VelouraProviderProps) {
         deleteDailySale,
         closeDailyLogbook,
         reopenDailyLogbook,
+        addNotebookNote,
+        updateNotebookNote,
+        deleteNotebookNote,
+        toggleNotebookNotePin,
       }}
     >
       {children}
