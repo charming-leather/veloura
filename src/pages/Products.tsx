@@ -9,100 +9,39 @@ import {
 } from 'lucide-react'
 
 import type { Product, Store } from '../types'
+import { useVeloura } from '../context/VelouraContext'
 import ProductCard from '../components/products/ProductCard'
 import ProductForm from '../components/products/ProductForm'
 import StoreCard from '../components/products/StoreCard'
 import StoreForm from '../components/products/StoreForm'
 
-const sampleStores: Store[] = [
-  {
-    id: 'store-1',
-    name: 'Charming Leather',
-    color: '#8D315F',
-    dateCreated: '2026-12-20',
-  },
-  {
-    id: 'store-2',
-    name: 'Everyday Boutique',
-    color: '#596C91',
-    dateCreated: '2026-12-21',
-  },
-  {
-    id: 'store-3',
-    name: 'Wooden Creations',
-    color: '#486C63',
-    dateCreated: '2026-12-22',
-  },
-]
-
-const sampleProducts: Product[] = [
-  {
-    id: '1',
-    storeId: 'store-1',
-    name: 'Classic Leather Heels',
-    description: 'Elegant heels for everyday and special occasions.',
-    category: 'Shoes',
-    sellingPrice: 899,
-    costPrice: 450,
-    dateAdded: '2026-12-20',
-    status: 'active',
-  },
-  {
-    id: '2',
-    storeId: 'store-1',
-    name: 'Everyday Handbag',
-    description: 'A stylish handbag with plenty of storage space.',
-    category: 'Bags',
-    sellingPrice: 650,
-    costPrice: 320,
-    dateAdded: '2026-12-21',
-    status: 'active',
-  },
-  {
-    id: '3',
-    storeId: 'store-2',
-    name: 'Gold Pendant Necklace',
-    description: 'A simple and elegant jewellery piece.',
-    category: 'Jewellery',
-    sellingPrice: 350,
-    costPrice: 150,
-    dateAdded: '2026-12-22',
-    status: 'active',
-  },
-  {
-    id: '4',
-    storeId: 'store-3',
-    name: 'Handcrafted Wooden Bowl',
-    description: 'A decorative handcrafted wooden bowl.',
-    category: 'Wooden Items',
-    sellingPrice: 280,
-    costPrice: 120,
-    dateAdded: '2026-12-23',
-    status: 'inactive',
-  },
-]
-
-const categories = [
-  'All',
-  'Shoes',
-  'Bags',
-  'Jewellery',
-  'Wooden Items',
-  'Other',
-]
-
 function Products() {
-  const [stores, setStores] = useState<Store[]>(sampleStores)
-  const [products, setProducts] = useState<Product[]>(sampleProducts)
+  const {
+    stores,
+    products,
+    addStore,
+    updateStore,
+    saveProduct,
+    deleteProduct,
+  } = useVeloura()
 
-  const [selectedStore, setSelectedStore] = useState<Store | null>(null)
+  const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null)
 
   const [showStoreForm, setShowStoreForm] = useState(false)
+  const [editingStore, setEditingStore] = useState<Store | undefined>()
+
   const [showProductForm, setShowProductForm] = useState(false)
   const [editingProduct, setEditingProduct] = useState<Product | undefined>()
 
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
+
+  // Always use the latest store information from the shared context.
+  const selectedStore = stores.find(
+    (store) => store.id === selectedStoreId,
+  ) ?? null
+
+  const storeCategories = selectedStore?.categories ?? []
 
   const storeProducts = useMemo(() => {
     if (!selectedStore) return []
@@ -126,27 +65,36 @@ function Products() {
     })
   }, [storeProducts, search, selectedCategory])
 
-  function handleCreateStore(store: Store) {
-    setStores((currentStores) => [store, ...currentStores])
+  function handleOpenStore(store: Store) {
+    setSelectedStoreId(store.id)
+    setSearch('')
+    setSelectedCategory('All')
+  }
+
+  function handleSaveStore(store: Store) {
+    if (editingStore) {
+      updateStore(store)
+    } else {
+      addStore(store)
+      setSelectedStoreId(store.id)
+    }
+
     setShowStoreForm(false)
-    setSelectedStore(store)
+    setEditingStore(undefined)
+  }
+
+  function openCreateStoreForm() {
+    setEditingStore(undefined)
+    setShowStoreForm(true)
+  }
+
+  function openEditStoreForm(store: Store) {
+    setEditingStore(store)
+    setShowStoreForm(true)
   }
 
   function handleSaveProduct(product: Product) {
-    setProducts((currentProducts) => {
-      const exists = currentProducts.some(
-        (item) => item.id === product.id,
-      )
-
-      if (exists) {
-        return currentProducts.map((item) =>
-          item.id === product.id ? product : item,
-        )
-      }
-
-      return [product, ...currentProducts]
-    })
-
+    saveProduct(product)
     closeProductForm()
   }
 
@@ -156,9 +104,7 @@ function Products() {
     )
 
     if (confirmed) {
-      setProducts((currentProducts) =>
-        currentProducts.filter((item) => item.id !== product.id),
-      )
+      deleteProduct(product.id)
     }
   }
 
@@ -178,7 +124,7 @@ function Products() {
   }
 
   function returnToStores() {
-    setSelectedStore(null)
+    setSelectedStoreId(null)
     setSearch('')
     setSelectedCategory('All')
   }
@@ -199,7 +145,7 @@ function Products() {
           <button
             type="button"
             className="add-product-button"
-            onClick={() => setShowStoreForm(true)}
+            onClick={openCreateStoreForm}
           >
             <Plus size={19} />
             Create store
@@ -240,7 +186,8 @@ function Products() {
                     (product) => product.storeId === store.id,
                   ).length
                 }
-                onOpen={setSelectedStore}
+                onOpen={handleOpenStore}
+                onEdit={openEditStoreForm}
               />
             ))}
           </div>
@@ -249,10 +196,11 @@ function Products() {
             <StoreIcon size={34} />
             <h3>Your first store starts here</h3>
             <p>Create a store to start organising your products.</p>
+
             <button
               type="button"
               className="add-product-button"
-              onClick={() => setShowStoreForm(true)}
+              onClick={openCreateStoreForm}
             >
               <Plus size={18} />
               Create your first store
@@ -266,11 +214,15 @@ function Products() {
               className="product-modal"
               role="dialog"
               aria-modal="true"
-              aria-label="Create store"
+              aria-label={editingStore ? 'Edit store' : 'Create store'}
             >
               <StoreForm
-                onSave={handleCreateStore}
-                onCancel={() => setShowStoreForm(false)}
+                initialStore={editingStore}
+                onSave={handleSaveStore}
+                onCancel={() => {
+                  setShowStoreForm(false)
+                  setEditingStore(undefined)
+                }}
               />
             </div>
           </div>
@@ -349,7 +301,7 @@ function Products() {
         </div>
 
         <div className="products-category-filters">
-          {categories.map((category) => (
+          {['All', ...storeCategories].map((category) => (
             <button
               key={category}
               type="button"
@@ -417,6 +369,7 @@ function Products() {
           >
             <ProductForm
               storeId={selectedStore.id}
+              categories={storeCategories}
               initialProduct={editingProduct}
               onSave={handleSaveProduct}
               onCancel={closeProductForm}
